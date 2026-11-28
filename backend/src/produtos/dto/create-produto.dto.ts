@@ -9,17 +9,19 @@ export class CreateProdutoDto {
   nome!: string;
 
   @ApiProperty({ example: 9.9 })
-  @IsNumber({}, { message: 'O preco precisa ser um número' })
-  @IsPositive({ message: 'O preco precisa ser maior que zero' })
+  @IsNotEmpty({ message: 'O preço é obrigatório' })
+  @IsNumber({}, { message: 'O preço precisa ser um número' })
+  @IsPositive({ message: 'O preço precisa ser maior que zero' })
   preco!: number;
 
   @ApiProperty({ example: 10 })
+  @IsNotEmpty({ message: 'A quantidade é obrigatória' })
   @IsInt({ message: 'A quantidade precisa ser um número inteiro' })
-  @Min(0, { message: 'A quantidade não pode ser negativa' })
+  @Min(0, { message: 'A quantidade precisa ser maior ou igual a zero' })
   quantidade!: number;
 
   @ApiProperty({ example: 1 })
-  @IsInt({ message: 'O categoriaId precisa ser um número inteiro' })
-  @IsPositive({ message: 'O categoriaId precisa ser maior que zero' })
+  @IsNotEmpty({ message: 'A categoria é obrigatória' })
+  @IsInt({ message: 'A categoria precisa ser um número inteiro' })
   categoriaId!: number;
 }

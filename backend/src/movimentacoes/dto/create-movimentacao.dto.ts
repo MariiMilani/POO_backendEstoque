@@ -8,8 +8,8 @@ export enum TipoMovimentacao {
 
 export class CreateMovimentacaoDto {
   @ApiProperty({ example: 1 })
-  @IsNotEmpty({ message: 'O produtoId é obrigatório' })
-  @IsInt({ message: 'O produtoId precisa ser um número inteiro' })
+  @IsNotEmpty({ message: 'O produto é obrigatório' })
+  @IsInt({ message: 'O produto precisa ser um número inteiro' })
   produtoId!: number;
 
   @ApiProperty({ enum: TipoMovimentacao, example: TipoMovimentacao.ENTRADA })
